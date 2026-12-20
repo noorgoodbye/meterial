@@ -4,6 +4,21 @@
 
 ---
 
+## 0. Lightweight Workspace & GitHub-First Rule (CRITICAL — MUST FOLLOW)
+
+- **GitHub Source Repo (Public):** `https://github.com/noorgoodbye/meterial` (`main` branch)
+  - Guide / Memory URL: `https://raw.githubusercontent.com/noorgoodbye/meterial/main/guid_google.md`
+  - Materials ZIP URL: `https://raw.githubusercontent.com/noorgoodbye/meterial/main/meterials.zip`
+  - Skill file URL: `https://raw.githubusercontent.com/noorgoodbye/meterial/main/ff-short-editor%20(1).skill`
+- **Workspace Hamesha Khali / Lightweight Rakho (Anti-Lag Rule):**
+  1. Jab bhi **nayi video** banani ho, pehle workspace mein rakhi **purani MP4/JPG videos, temp `.build_*` folders aur unused assets delete karo** (`rm -f public/*.mp4 public/*.jpg && rm -rf public/assets .build_*`).
+  2. Sirf zaroorat ke waqt GitHub se `meterials.zip` (ya specific file) temporary folder mein download/extract karo, video render karo, **final MP4 + poster `public/` mein rakho**, aur temp files saaf kar do.
+  3. **`src/App.tsx`** mein **sirf 1 current active reel** dikhao (9–10 purani reels ek saath preload mat rakho taaki mobile Chrome hang/crash na ho).
+  4. **GitHub par sirf skill/guide (`guid_google.md`) update karo** jab bhi koi nayi editing trick, bug fix, ya user preference seekho. (Badi videos GitHub par mat bharo jab tak user khud na bole.)
+  5. **Security:** Kabhi bhi GitHub token kisi file, git config, ya `.env` mein save mat karo.
+
+---
+
 ## 1. User Preferences & Non-Negotiable Rules
 
 1. **Language:**
@@ -175,11 +190,13 @@
 
 ---
 
-## 7. All Completed Reels in `/public/` (Do Not Delete!)
+## 7. Previous Reels History *(Deleted Locally on 2026-12-20 — Keep Workspace Empty)*
 
-| File | Size | Description |
+> Mobile Chrome lag/crash rokne ke liye saari purani `public/*.mp4`, `public/*.jpg`, `public/assets/`, aur local `meterials/` delete kar di gayi hain. Source materials GitHub repo **`noorgoodbye/meterial`** (`meterials.zip`) se zaroorat padne par pull karo.
+
+| Former File | Size | Description |
 | --- | --- | --- |
-| `beast_battle_org_reel.mp4` | ~17 MB | **LATEST (v5)** — Beast Battle Org recruitment (`39.67s`, Pilot Boy × Rusher edit, white 2026 jersey) |
+| `beast_battle_org_reel.mp4` | ~17 MB | Last rendered (`v5`) — Beast Battle Org recruitment (`39.67s`, Pilot Boy × Rusher edit, white 2026 jersey) |
 | `sunset_reach_reel.mp4` | ~3.3 MB | Creator Group Sunset → Reach proof (`11.4s`) |
 | `creator_group_g2_reel.mp4` | ~18 MB | Creator Group G2 3D Plaza + 2D character (`24.87s`) |
 | `beastzbattle_army_reel.mp4` | ~22 MB | `@beastzbattle.in` 1,320 → 1,00,000 Fauji 3D (`56.23s`) |
@@ -189,8 +206,7 @@
 | `ff_bermuda_city_reel.mp4` | ~5.4 MB | Free Fire Bermuda Nagar Day 1 (`30.53s`) |
 | `duo_matchmaker_part5.mp4` | ~5.5 MB | Duo Matchmaker Final Special (`30.73s`) |
 | `rusher_3_points_reel.mp4` | ~18 MB | Golden reference Rusher 3 Points reel |
-| `4v4_coordination_reel.mp4` | ~16 MB | Earlier 4v4 coordination reel |
-| `4v4_mistakes_reel.mp4` | ~16 MB | Earlier 4v4 mistakes reel |
+| `4v4_coordination_reel.mp4`, `4v4_mistakes_reel.mp4` | ~16 MB each | Earlier 4v4 reels |
 | `duo_matchmaker_reel.mp4`, `part2`, `part3`, `part4` | 1.4–7 MB | Earlier Duo Matchmaker parts |
 | `gt650_day1_reel.mp4` | ~2.2 MB | Earlier GT650 Day 1 reel |
 
@@ -198,11 +214,13 @@
 
 ## 8. Quick Resume Checklist (For Any New Chat)
 
-1. Read `guid_google.md` first.
-2. Confirm with the user: **kaunsa style chahiye** — **Mode A (Rusher / Pilot Boy eSports)** ya **Mode B (Reel Studio Kit Cream `#F8E4B0` & Crimson `#AC080E`)**, **topic**, **length (30–45s)**, aur **voiceover MP3** hai ya pehle Hinglish script likhni hai.
-3. Build with `Poppins Black (900)`, 100% Hinglish, word-by-word pop-up captions, exact audio silence/lip-sync, crisp SFX, and safe zones.
-4. Extract & visually inspect key QA frames before the full render.
-5. Export `1080×1920 @ 30fps` H.264/AAC MP4 + poster JPG into `public/`.
-6. Add/bump preset in `src/App.tsx` with `?v=N`.
-7. Remove `.build_*` scratch dir, run `compile_applet` + `lint_applet`, call `restart_dev_server`, and verify HTTP `200 OK` + exact `Content-Length` via `curl -sI`.
-8. Give a short, simple Hinglish reply (no jargon/paths unless asked).
+1. Read `guid_google.md` (ya GitHub se: `https://raw.githubusercontent.com/noorgoodbye/meterial/main/guid_google.md`).
+2. Purani koi video/file workspace mein ho toh pehle delete karo (`rm -f public/*.mp4 public/*.jpg && rm -rf public/assets .build_*`).
+3. Confirm with user: **style** (Mode A: Rusher/Pilot Boy ya Mode B: Reel Studio Kit Cream `#F8E4B0` & Crimson `#AC080E`), **topic**, **length (30–45s)**, aur **voiceover MP3**.
+4. Agar materials chahiyein toh seedha GitHub se `meterials.zip` temp folder mein pull + extract karo.
+5. Build with `Poppins Black (900)`, 100% Hinglish, word-by-word pop-up captions, exact audio silence/lip-sync, crisp SFX, aur safe zones.
+6. Extract & visually inspect key QA frames before full render.
+7. Export single `1080×1920 @ 30fps` H.264/AAC MP4 + poster JPG into `public/`, aur **`src/App.tsx` mein sirf wahi 1 active video** rakho.
+8. Remove `.build_*` scratch dir & temporary extracted materials, run `compile_applet` + `lint_applet`, call `restart_dev_server`, and verify HTTP `200 OK` + exact `Content-Length` via `curl -sI`.
+9. Agar koi nayi trick/rule seekha ho toh GitHub par **`guid_google.md`** update karo.
+10. Give a short, simple Hinglish reply (no jargon/paths unless asked).
